@@ -50,7 +50,7 @@ def write_summary(result,path):
            '**Decision:** '+escape(result['status'])]
     if result.get('review_id'):
         lines+=['**Review ID:** `'+escape(result['review_id'])+'`',
-                '**Opted-in recipients reviewed:** '+str(result['recipient_count']),
+                '**Eligible recipients reviewed:** '+str(result['recipient_count']),
                 '**Subject:** '+escape(result['subject'] or ''),
                 '### Message preview',escape(result['message'] or ''),
                 'Choose **Run workflow** again with `approve` or `decline`, and paste this incident/review ID. '+
@@ -78,7 +78,7 @@ def main():
     if args.live:
         if os.getenv('YOMUN_MONITOR_ENABLED')!='true':sys.exit('Live monitoring is disabled.')
         if args.action=='approve' and (os.getenv('YOMUN_MONITOR_NOTIFY_USERS')!='true' or os.getenv('YOMUN_MONITOR_PREFERENCES_READY')!='true'):
-            sys.exit('Subscriber sending is still disabled. Release the opt-in settings and enable its reviewed switches before approving user emails.')
+            sys.exit('Subscriber sending is still disabled. Release the preference settings and enable its reviewed switches before approving user emails.')
         if os.getenv('GITHUB_EVENT_NAME')!='workflow_dispatch' or os.getenv('GITHUB_REF')!='refs/heads/'+os.getenv('YOMUN_MONITOR_DEFAULT_BRANCH',''):
             sys.exit('Live decisions require the trusted default-branch manual owner workflow.')
     try:
